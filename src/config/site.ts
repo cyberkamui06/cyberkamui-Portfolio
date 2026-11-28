@@ -1,11 +1,18 @@
 import { SocialLink } from "@/types/portfolio";
 
+function normalizeSiteUrl(rawUrl?: string): string {
+  const fallback = "https://cyberkamui-portfolio-97cv.vercel.app";
+  if (!rawUrl || !rawUrl.trim()) return fallback;
+  const trimmed = rawUrl.trim().replace(/\/+$/, "");
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 export const SITE_CONFIG = {
   name: "CyberKamui",
   title: "CyberKamui — Cybersecurity Enthusiast & Software Developer",
   description:
     "Personal portfolio of CyberKamui. Building practical digital solutions, exploring cybersecurity, developing software, and working with Linux and modern web technologies.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://cyberkamui.vercel.app",
+  url: normalizeSiteUrl(process.env.NEXT_PUBLIC_SITE_URL),
   email: "lorddalynx@gmail.com",
   emailHref: "mailto:lorddalynx@gmail.com",
   role: "Cybersecurity Enthusiast & Software Developer",
